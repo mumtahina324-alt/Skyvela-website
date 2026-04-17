@@ -1,0 +1,1706 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Skyvela website</title>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap"
+      rel="stylesheet"
+    />
+
+    <script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script>
+
+    <style>
+      body {
+        font-family: "Plus Jakarta Sans", sans-serif;
+
+        .no-scrollbar::-webkit-scrollbar {
+          display: none;
+        }
+        .no-scrollbar {
+          -ms-overflow-style: none;
+          scrollbar-width: none;
+        }
+      }
+    </style>
+  </head>
+  <body class="bg-gray-50">
+    <!------ Header ------>
+    <header class="bg-white border-b border-gray-100 z-50">
+      <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="flex justify-between items-center h-18">
+          <div class="flex items-center space-x-2">
+            <img src="image/icon/logo.png" alt="Skyvela" class="h-22 w-auto" />
+          </div>
+
+          <nav class="hidden lg:flex space-x-8">
+            <a
+              href="#"
+              class="text-[#1E2358] text-[14px] hover:text-[#1D2951] font-medium transition"
+              >Flights</a
+            >
+            <a
+              href="#"
+              class="text-[#1E2358] text-[14px] hover:text-[#1D2951] font-medium transition"
+              >Hotels</a
+            >
+            <a
+              href="#"
+              class="text-[#1E2358] text-[14px] hover:text-[#1D2951] font-medium transition"
+              >Packages</a
+            >
+            <a
+              href="#"
+              class="text-[#1E2358] text-[14px] hover:text-[#1D2951] font-medium transition"
+              >Activities</a
+            >
+            <a
+              href="#"
+              class="text-[#1E2358] text-[14px] hover:text-[#1D2951] font-medium transition"
+              >Transfers</a
+            >
+          </nav>
+
+          <div class="flex items-center space-x-4">
+            <div class="hidden sm:flex items-center space-x-1 cursor-pointer">
+              <img
+                src="https://flagcdn.com/w20/us.png"
+                class="w-5 h-3"
+                alt="ENG"
+              />
+              <span class="text-sm font-bold text-[#1E2358]">ENG</span>
+              <svg
+                class="w-4 h-4 text-gray-400"
+                fill="none"
+                stroke="currentColor"
+                viewBox="0 0 24 24"
+              >
+                <path
+                  d="M19 9l-7 7-7-7"
+                  stroke-width="2"
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                />
+              </svg>
+            </div>
+
+            <button
+              class="bg-[#1E2358] text-white px-6 py-2 rounded-lg font-bold flex items-center space-x-2 hover:bg-opacity-90 transition shadow-md"
+            >
+              <span>Sign In</span>
+              <svg
+                class="w-4 h-4"
+                fill="none"
+                stroke="currentColor"
+                viewBox="0 0 24 24"
+              >
+                <path
+                  d="M14 5l7 7m0 0l-7 7m7-7H3"
+                  stroke-width="2"
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                />
+              </svg>
+            </button>
+
+            <button
+              onclick="toggleMegaMenu()"
+              class="bg-[#FDCC02] p-2 rounded-lg text-[#1D2951] hover:bg-[#ffb300] transition"
+            >
+              <svg
+                class="w-6 h-6"
+                fill="none"
+                stroke="currentColor"
+                viewBox="0 0 24 24"
+              >
+                <path
+                  d="M4 6h16M4 12h16M4 18h16"
+                  stroke-width="2"
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                />
+              </svg>
+            </button>
+          </div>
+        </div>
+      </div>
+    </header>
+
+    <!------ Mega Menu ------>
+    <div id="megaMenu" class="hidden fixed inset-0 z-[60]">
+      <div
+        onclick="toggleMegaMenu()"
+        class="absolute inset-0 bg-black/20 backdrop-blur-sm"
+      ></div>
+
+      <section
+        class="relative w-full bg-[#FFFFFF] py-12 px-4 shadow-2xl transform transition-all"
+      >
+        <div class="max-w-6xl mx-auto">
+          <div
+            class="flex justify-between items-center mb-6 border-b border-[#B6BAC3] pt-2"
+          >
+            <div class="flex items-center space-x-2">
+              <img
+                src="image/icon/logo.png"
+                alt="skyvela"
+                class="h-22 w-auto"
+              />
+            </div>
+            <button
+              onclick="toggleMegaMenu()"
+              class="text-gray-500 hover:text-red-500 transition p-1"
+            >
+              <svg
+                class="w-6 h-6"
+                fill="none"
+                stroke="currentColor"
+                viewBox="0 0 24 24"
+              >
+                <path
+                  d="M6 18L18 6M6 6l12 12"
+                  stroke-width="2"
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                />
+              </svg>
+            </button>
+          </div>
+
+          <div
+            class="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-4 gap-12 pt-2"
+          >
+            <div>
+              <h3
+                class="text-[#1E2358] font-bold text-[14px] mb-4 uppercase tracking-wider text-sm"
+              >
+                Travel
+              </h3>
+              <ul class="space-y-3">
+                <li class="flex items-center space-x-2 group cursor-pointer">
+                  <img
+                    src="image/icon/Flights.png"
+                    alt=""
+                    class="w-6 h-6 object-contain"
+                  />
+                  <span
+                    class="text-[##5B616E] text-[13px] group-hover:text-[#1D2951] font-medium transition"
+                    >Flights</span
+                  >
+                </li>
+                <li class="flex items-center space-x-2 group cursor-pointer">
+                  <img
+                    src="image/icon/Hotels.png"
+                    alt=""
+                    class="w-6 h-6 object-contain"
+                  />
+                  <span
+                    class="text-[##5B616E] text-[13px] group-hover:text-[#1D2951] font-medium transition"
+                    >Hotels</span
+                  >
+                </li>
+                <li class="flex items-center space-x-2 group cursor-pointer">
+                  <img
+                    src="image/icon/Packages.png"
+                    alt=""
+                    class="w-6 h-6 object-contain"
+                  />
+                  <span
+                    class="text-[##5B616E] text-[13px] group-hover:text-[#1D2951] font-medium transition"
+                    >Packages</span
+                  >
+                </li>
+                <li class="flex items-center space-x-2 group cursor-pointer">
+                  <img
+                    src="image/icon/Activities.png"
+                    alt=""
+                    class="w-6 h-6 object-contain"
+                  />
+                  <span
+                    class="text-[##5B616E] text-[13px] group-hover:text-[#1D2951] font-medium transition"
+                    >Activities</span
+                  >
+                </li>
+                <li class="flex items-center space-x-2 group cursor-pointer">
+                  <img
+                    src="image/icon/Transfers.png"
+                    alt=""
+                    class="w-6 h-6 object-contain"
+                  />
+                  <span
+                    class="text-[##5B616E] text-[13px] group-hover:text-[#1D2951] font-medium transition"
+                    >Transfers</span
+                  >
+                </li>
+              </ul>
+            </div>
+
+            <div>
+              <h3
+                class="text-[#1E2358] font-bold text-[14px] mb-4 uppercase tracking-wider text-sm"
+              >
+                Company
+              </h3>
+              <ul class="space-y-3">
+                <li class="flex items-center space-x-2 group cursor-pointer">
+                  <img
+                    src="image/icon/about.png"
+                    alt=""
+                    class="w-6 h-6 object-contain"
+                  />
+                  <span
+                    class="text-[##5B616E] text-[13px] group-hover:text-[#1D2951] font-medium transition"
+                    >About Us</span
+                  >
+                </li>
+                <li class="flex items-center space-x-2 group cursor-pointer">
+                  <img
+                    src="image/icon/blog.png"
+                    alt=""
+                    class="w-6 h-6 object-contain"
+                  />
+                  <span
+                    class="text-[##5B616E] text-[13px] group-hover:text-[#1D2951] font-medium transition"
+                    >Blog</span
+                  >
+                </li>
+                <li class="flex items-center space-x-2 group cursor-pointer">
+                  <img
+                    src="image/icon/gallary.png"
+                    alt=""
+                    class="w-6 h-6 object-contain"
+                  />
+                  <span
+                    class="text-[##5B616E] text-[13px] group-hover:text-[#1D2951] font-medium transition"
+                    >Gallery</span
+                  >
+                </li>
+              </ul>
+            </div>
+
+            <div>
+              <h3
+                class="text-[#1E2358] font-bold text-[14px] mb-4 uppercase tracking-wider text-sm"
+              >
+                Support
+              </h3>
+              <ul class="space-y-3">
+                <li class="flex items-center space-x-2 group cursor-pointer">
+                  <img
+                    src="image/icon/help.png"
+                    alt=""
+                    class="w-6 h-6 object-contain"
+                  />
+                  <span
+                    class="text-[##5B616E] text-[13px] group-hover:text-[#1D2951] font-medium transition"
+                    >Help Center</span
+                  >
+                </li>
+                <li class="flex items-center space-x-2 group cursor-pointer">
+                  <img
+                    src="image/icon/contact.png"
+                    alt=""
+                    class="w-6 h-6 object-contain"
+                  />
+                  <span
+                    class="text-[##5B616E] text-[13px] group-hover:text-[#1D2951] font-medium transition"
+                    >Contact Us</span
+                  >
+                </li>
+              </ul>
+            </div>
+
+            <div>
+              <h3
+                class="text-[#1E2358] font-bold text-[14px] mb-4 uppercase tracking-wider"
+              >
+                Account
+              </h3>
+              <ul class="space-y-3">
+                <li class="flex items-center space-x-2 group cursor-pointer">
+                  <img
+                    src="image/icon/booking.png"
+                    alt=""
+                    class="w-6 h-6 object-contain"
+                  />
+                  <span
+                    class="text-[##5B616E] text-[13px] group-hover:text-[#1D2951] font-medium transition"
+                    >My Booking</span
+                  >
+                </li>
+                <li class="flex items-center space-x-2 group cursor-pointer">
+                  <img
+                    src="image/icon/saved.png"
+                    alt=""
+                    class="w-6 h-6 object-contain"
+                  />
+                  <span
+                    class="text-[##5B616E] text-[13px] group-hover:text-[#1D2951] font-medium transition"
+                    >Saved</span
+                  >
+                </li>
+              </ul>
+            </div>
+          </div>
+        </div>
+      </section>
+    </div>
+
+    <!-----Hero Section------>
+    <section
+      class="relative w-full min-h-[800px] md:min-h-[700px] flex items-center justify-center bg-cover bg-center bg-no-repeat"
+      style="background-image: url(image/img/Hero.png)"
+    >
+      <div class="max-w-6xl mx-auto px-4 w-full">
+        <!--booking card-->
+        <div
+          class="bg-white rounded-2xl md:rounded-3xl w-full max-w-4xl translate-y-2 md:translate-y-4 border border-gray-100 mx-auto"
+        >
+          <div
+            class="flex items-center px-4 md:px-8 border-b border-gray-100 overflow-x-auto no-scrollbar"
+          >
+            <button
+              class="flex flex-col md:flex-row items-center space-y-1 md:space-y-0 md:space-x-1 py-4 md:py-5 border-b-2 border-[#1D2951] text-[#1D2951] text-[12px] md:text-[13px] font-bold whitespace-nowrap"
+            >
+              <img
+                src="image/icon/Flights.png"
+                alt="Flight"
+                class="w-6 h-6 object-contain"
+              />
+              <span>Flights</span>
+            </button>
+
+            <button
+              class="flex flex-col md:flex-row items-center space-y-1 md:space-y-0 md:space-x-1 py-4 md:py-5 px-6 text-gray-400 text-[12px] md:text-[13px] font-bold hover:text-[#1D2951] transition whitespace-nowrap"
+            >
+              <img
+                src="image/icon/hotel1.png"
+                alt="Hotel"
+                class="w-6 h-6 object-contain"
+              />
+              <span>Hotels</span>
+            </button>
+
+            <button
+              class="flex flex-col md:flex-row items-center space-y-1 md:space-y-0 md:space-x-2 py-4 md:py-5 px-6 text-gray-400 text-[12px] md:text-[13px] font-bold hover:text-[#1D2951] transition whitespace-nowrap"
+            >
+              <img
+                src="image/icon/pack1.png"
+                alt="Package"
+                class="w-6 h-6 object-contain"
+              />
+              <span>Packages</span>
+            </button>
+
+            <button
+              class="flex flex-col md:flex-row items-center space-y-1 md:space-y-0 md:space-x-1 py-4 md:py-5 px-6 text-gray-400 text-[12px] md:text-[13px] font-bold hover:text-[#1D2951] transition whitespace-nowrap"
+            >
+              <img
+                src="image/icon/activ1.png"
+                alt="Activities"
+                class="w-6 h-6 object-contain"
+              />
+              <span>Activities</span>
+            </button>
+
+            <button
+              class="flex flex-col md:flex-row items-center space-y-1 md:space-y-0 md:space-x-1 py-4 md:py-5 px-6 text-gray-400 text-[12px] md:text-[13px] font-bold hover:text-[#1D2951] transition whitespace-nowrap"
+            >
+              <img
+                src="image/icon/trans1.png"
+                alt="Transfers"
+                class="w-6 h-6 object-contain"
+              />
+              <span>Transfers</span>
+            </button>
+          </div>
+
+          <div class="p-4 md:p-8">
+            <div class="flex flex-wrap gap-2 md:gap-3 mb-6">
+              <button
+                class="bg-[#1E2358] text-white px-4 py-1.5 md:py-2 rounded-lg text-[10px] md:text-[11px] font-bold flex items-center space-x-2"
+              >
+                <span
+                  class="w-2 h-2 bg-white rounded-full border border-white"
+                ></span>
+                <span>One Way</span>
+              </button>
+              <button
+                class="bg-gray-100 text-gray-500 px-4 py-1.5 md:py-2 rounded-lg text-[10px] md:text-[11px] font-bold flex items-center space-x-2"
+              >
+                <span
+                  class="w-2 h-2 border border-gray-400 rounded-full"
+                ></span>
+                <span>Round Trip</span>
+              </button>
+              <button
+                class="bg-gray-100 text-gray-500 px-4 py-1.5 md:py-2 rounded-lg text-[10px] md:text-[11px] font-bold flex items-center space-x-2"
+              >
+                <span
+                  class="w-2 h-2 border border-gray-400 rounded-full"
+                ></span>
+                <span>Multi City</span>
+              </button>
+            </div>
+
+            <div
+              class="grid grid-cols-1 md:grid-cols-12 gap-2 md:gap-3 relative"
+            >
+              <div
+                class="md:col-span-6 grid grid-cols-2 md:grid-cols-2 gap-2 relative"
+              >
+                <div
+                  class="border border-gray-200 rounded-xl p-3 md:p-4 flex items-start space-x-2 md:space-x-2 hover:border-[#FFCB03] cursor-pointer bg-white"
+                >
+                  <img
+                    src="image/icon/location.png"
+                    alt="From"
+                    class="w-4 h-4 md:w-7 md:h-7 mt-1 object-contain"
+                  />
+                  <div class="flex-1 overflow-hidden">
+                    <p
+                      class="text-[8px] md:text-[10px] text-gray-400 font-extrabold uppercase"
+                    >
+                      From
+                    </p>
+                    <h4
+                      class="text-[12px] md:text-base font-extrabold text-[#1E2358] truncate"
+                    >
+                      Dhaka
+                    </h4>
+                    <p class="text-[9px] md:text-[11px] text-gray-400 truncate">
+                      DAC, Hazrat Shahjalal
+                    </p>
+                  </div>
+                </div>
+
+                <div
+                  class="border border-gray-200 rounded-xl p-3 md:p-4 flex items-start space-x-2 md:space-x-2 hover:border-[#FFCB03] cursor-pointer bg-white"
+                >
+                  <img
+                    src="image/icon/SEND.png"
+                    alt="To"
+                    class="w-4 h-4 md:w-7 md:h-7 mt-1 object-contain"
+                  />
+                  <div class="flex-1 overflow-hidden">
+                    <p
+                      class="text-[8px] md:text-[10px] text-gray-400 font-extrabold uppercase"
+                    >
+                      To
+                    </p>
+                    <h4
+                      class="text-[12px] md:text-base font-extrabold text-[##1E2358] truncate"
+                    >
+                      Cox's Bazar
+                    </h4>
+                    <p class="text-[9px] md:text-[11px] text-gray-400 truncate">
+                      CXB, Cox's Airport
+                    </p>
+                  </div>
+                </div>
+
+                <div
+                  class="absolute left-1/2 top-1/2 -translate-x-1/2 -translate-y-1/2 z-10"
+                >
+                  <div
+                    class="bg-white border border-gray-100 p-1 rounded-full shadow-md"
+                  >
+                    <svg
+                      class="w-3 h-3 text-gray-400 rotate-90 md:rotate-0"
+                      fill="none"
+                      stroke="currentColor"
+                      viewBox="0 0 24 24"
+                    >
+                      <path
+                        d="M7 16V4M7 4L3 8M7 4L11 8M17 8v12M17 20l4-4M17 20l-4-4"
+                        stroke-width="2.5"
+                        stroke-linecap="round"
+                        stroke-linejoin="round"
+                      />
+                    </svg>
+                  </div>
+                </div>
+              </div>
+
+              <div
+                class="md:col-span-3 flex border border-gray-200 rounded-xl divide-x divide-gray-100 overflow-hidden"
+              >
+                <div
+                  class="w-1/2 p-3 md:p-4 flex items-start space-x-2 hover:bg-gray-50 cursor-pointer"
+                >
+                  <img
+                    src="image/icon/calendar.png"
+                    alt="Date"
+                    class="w-4 h-4 md:w-7 md:h-7 mt-1 object-contain"
+                  />
+                  <div>
+                    <p
+                      class="text-[8px] md:text-[10px] text-gray-400 font-extrabold uppercase"
+                    >
+                      Departure
+                    </p>
+                    <h4
+                      class="text-[11px] md:text-[14px] font-extrabold text-[#1E2358]"
+                    >
+                      22 Mar'26
+                    </h4>
+                    <p class="hidden md:block text-[10px] text-gray-400">
+                      Sunday
+                    </p>
+                  </div>
+                </div>
+                <div class="w-1/2 p-3 md:p-4 bg-gray-50 md:bg-transparent">
+                  <p
+                    class="text-[8px] md:text-[10px] text-gray-400 font-extrabold uppercase"
+                  >
+                    Return
+                  </p>
+                  <p
+                    class="text-[9px] md:text-[11px] text-gray-400 mt-1 leading-tight"
+                  >
+                    Save more on return
+                  </p>
+                </div>
+              </div>
+
+              <div
+                class="md:col-span-3 border border-gray-200 rounded-xl p-3 md:p-4 flex items-start space-x-2 md:space-x-3 hover:border-[#FFCB03] cursor-pointer"
+              >
+                <img
+                  src="image/icon/usee.png"
+                  alt="User"
+                  class="w-4 h-4 md:w-7 md:h-7 mt-1 object-contain"
+                />
+                <div>
+                  <p
+                    class="text-[8px] md:text-[10px] text-gray-400 font-extrabold uppercase"
+                  >
+                    Traveler, Class
+                  </p>
+                  <h4
+                    class="text-[12px] md:text-base font-extrabold text-[#1E2358]"
+                  >
+                    1 Traveler
+                  </h4>
+                  <p class="text-[9px] md:text-[11px] text-gray-400">Economy</p>
+                </div>
+              </div>
+            </div>
+
+            <div class="flex justify-center mt-6 md:mt-10 md:-mb-16">
+              <button
+                class="bg-[#FFCB03] text-[#1D2951] px-10 md:px-14 py-3 md:py-4 rounded-xl md:rounded-2xl font-extrabold text-[13px] md:text-[14px] flex items-center space-x-2 shadow-xl hover:bg-[#ffb300] transition active:scale-95"
+              >
+                <span>Search</span>
+                <svg
+                  class="w-4 h-4"
+                  fill="none"
+                  stroke="currentColor"
+                  viewBox="0 0 24 24"
+                >
+                  <path
+                    d="M14 5l7 7m0 0l-7 7m7-7H3"
+                    stroke-width="3"
+                    stroke-linecap="round"
+                    stroke-linejoin="round"
+                  />
+                </svg>
+              </button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-----Feature Section------>
+    <section class="py-12 md:py-20 bg-[#F9FBFF]">
+      <div class="max-w-6xl mx-auto px-4">
+        <div
+          class="flex justify-between items-end mb-8 md:mb-10"
+          style="font-family: &quot;Plus Jakarta Sans&quot;, sans-serif"
+        >
+          <div>
+            <p
+              class="text-[#7E8597] text-[12px] md:text-[14px] font-regular uppercase tracking-wider mb-1"
+            >
+              Best Deals
+            </p>
+            <h2 class="text-[#1E2358] text-2xl md:text-3xl font-extrabold">
+              Featured Flights
+            </h2>
+          </div>
+          <a
+            href="#"
+            class="text-[#1D2951] text-[12px] md:text-[14px] font-bold hover:underline"
+            >View All</a
+          >
+        </div>
+
+        <div
+          class="flex md:grid md:grid-cols-2 lg:grid-cols-3 gap-5 md:gap-6 overflow-x-auto md:overflow-visible no-scrollbar pb-6 md:pb-0"
+        >
+          <div
+            class="min-w-[310px] md:min-w-full bg-white rounded-[24px] p-6 shadow-sm border border-gray-100 flex-shrink-0"
+            style="font-family: &quot;Plus Jakarta Sans&quot;, sans-serif"
+          >
+            <div class="flex justify-between items-start mb-6">
+              <div class="bg-[#1D2951] p-3 rounded-full">
+                <svg
+                  class="w-5 h-5 text-white transform rotate-45"
+                  fill="currentColor"
+                  viewBox="0 0 24 24"
+                >
+                  <path
+                    d="M21 16v-2l-8-5V3.5c0-.83-.67-1.5-1.5-1.5S10 2.67 10 3.5V9l-8 5v2l8-2.5V19l-2 1.5V22l3.5-1 3.5 1v-1.5L13 19v-5.5l8 2.5z"
+                  />
+                </svg>
+              </div>
+              <div class="flex space-x-2">
+                <span
+                  class="bg-[#F0F5FF] text-[#347FFF] text-[11px] font-bold px-3 py-1.5 rounded-lg"
+                  >Best</span
+                >
+                <span
+                  class="bg-[#FEF9E7] text-[#FFA822] text-[11px] font-bold px-3 py-1.5 rounded-lg"
+                  >Cheapest</span
+                >
+              </div>
+            </div>
+            <div class="flex items-center justify-between mb-8 relative">
+              <div class="text-center">
+                <h3
+                  class="text-[24px] font-extrabold text-[#1D2951] leading-none mb-1"
+                >
+                  DAC
+                </h3>
+                <p class="text-[11px] text-[#7E8597] font-bold uppercase">
+                  Dhaka
+                </p>
+              </div>
+              <div
+                class="flex-1 px-3 relative flex items-center justify-center"
+              >
+                <div
+                  class="w-full border-t-2 border-dashed border-[#E5E7EB]"
+                ></div>
+                <div class="absolute bg-white px-2">
+                  <svg
+                    class="w-4 h-4 text-[#1D2951] transform rotate-90"
+                    fill="currentColor"
+                    viewBox="0 0 24 24"
+                  >
+                    <path
+                      d="M21 16v-2l-8-5V3.5c0-.83-.67-1.5-1.5-1.5S10 2.67 10 3.5V9l-8 5v2l8-2.5V19l-2 1.5V22l3.5-1 3.5 1v-1.5L13 19v-5.5l8 2.5z"
+                    />
+                  </svg>
+                </div>
+                <p
+                  class="absolute -bottom-6 text-[11px] font-bold text-[#1D2951]"
+                >
+                  1 Stop
+                </p>
+              </div>
+              <div class="text-center">
+                <h3
+                  class="text-[24px] font-extrabold text-[#1D2951] leading-none mb-1"
+                >
+                  DXB
+                </h3>
+                <p class="text-[11px] text-[#7E8597] font-bold uppercase">
+                  Dubai
+                </p>
+              </div>
+            </div>
+            <div
+              class="border-t border-[#F3F4F6] pt-5 mt-4 flex justify-between items-center"
+            >
+              <div class="flex items-center space-x-1">
+                <img
+                  src="image/icon/quter.png"
+                  alt="Qatar"
+                  class="w-16 h-16 object-contain"
+                />
+                <div>
+                  <p class="text-[13px] text-[#1D2951] font-semibold">Qatar</p>
+                  <p class="text-[13px] text-[#1D2951] font-semibold">
+                    Airways
+                  </p>
+                </div>
+              </div>
+              <div class="text-right">
+                <p class="text-[22px] font-extrabold text-[#1D2951]">
+                  $345<span class="text-[12px] text-[#7E8597] font-bold ml-1"
+                    >/ person</span
+                  >
+                </p>
+              </div>
+            </div>
+          </div>
+
+          <div
+            class="min-w-[310px] md:min-w-full bg-white rounded-[24px] p-6 shadow-sm border border-gray-100 flex-shrink-0"
+            style="font-family: &quot;Plus Jakarta Sans&quot;, sans-serif"
+          >
+            <div class="flex justify-between items-start mb-6">
+              <div class="bg-[#1D2951] p-3 rounded-full">
+                <svg
+                  class="w-5 h-5 text-white transform rotate-45"
+                  fill="currentColor"
+                  viewBox="0 0 24 24"
+                >
+                  <path
+                    d="M21 16v-2l-8-5V3.5c0-.83-.67-1.5-1.5-1.5S10 2.67 10 3.5V9l-8 5v2l8-2.5V19l-2 1.5V22l3.5-1 3.5 1v-1.5L13 19v-5.5l8 2.5z"
+                  />
+                </svg>
+              </div>
+              <div class="flex space-x-2">
+                <span
+                  class="bg-[#F0F5FF] text-[#347FFF] text-[11px] font-bold px-3 py-1.5 rounded-lg"
+                  >Bundle</span
+                >
+                <span
+                  class="bg-[#FEF9E7] text-[#FFA822] text-[11px] font-bold px-3 py-1.5 rounded-lg"
+                  >Save Deal</span
+                >
+              </div>
+            </div>
+            <div class="flex items-center justify-between mb-8 relative">
+              <div class="text-center">
+                <h3
+                  class="text-[24px] font-extrabold text-[#1D2951] leading-none mb-1"
+                >
+                  DAC
+                </h3>
+                <p class="text-[11px] text-[#7E8597] font-bold uppercase">
+                  Dhaka
+                </p>
+              </div>
+              <div
+                class="flex-1 px-3 relative flex items-center justify-center"
+              >
+                <div
+                  class="w-full border-t-2 border-dashed border-[#E5E7EB]"
+                ></div>
+                <div class="absolute bg-white px-2">
+                  <svg
+                    class="w-4 h-4 text-[#1D2951] transform rotate-90"
+                    fill="currentColor"
+                    viewBox="0 0 24 24"
+                  >
+                    <path
+                      d="M21 16v-2l-8-5V3.5c0-.83-.67-1.5-1.5-1.5S10 2.67 10 3.5V9l-8 5v2l8-2.5V19l-2 1.5V22l3.5-1 3.5 1v-1.5L13 19v-5.5l8 2.5z"
+                    />
+                  </svg>
+                </div>
+                <p
+                  class="absolute -bottom-6 text-[11px] font-bold text-[#1D2951]"
+                >
+                  1 Stop
+                </p>
+              </div>
+              <div class="text-center">
+                <h3
+                  class="text-[24px] font-extrabold text-[#1D2951] leading-none mb-1"
+                >
+                  DXB
+                </h3>
+                <p class="text-[11px] text-[#7E8597] font-bold uppercase">
+                  Dubai
+                </p>
+              </div>
+            </div>
+            <div
+              class="border-t border-[#F3F4F6] pt-5 mt-4 flex justify-between items-center"
+            >
+              <div class="flex items-center space-x-1">
+                <img
+                  src="image/icon/airline.png"
+                  alt="Emirates"
+                  class="w-16 h-16 object-contain"
+                />
+                <div>
+                  <p class="text-[13px] text-[#1D2951] font-semibold">
+                    Emirates
+                  </p>
+                </div>
+              </div>
+              <div class="text-right">
+                <p class="text-[22px] font-extrabold text-[#1D2951]">
+                  $345<span class="text-[12px] text-[#7E8597] font-bold ml-1"
+                    >/ person</span
+                  >
+                </p>
+              </div>
+            </div>
+          </div>
+
+          <div
+            class="min-w-[310px] md:min-w-full bg-white rounded-[24px] p-6 shadow-sm border border-gray-100 flex-shrink-0"
+            style="font-family: &quot;Plus Jakarta Sans&quot;, sans-serif"
+          >
+            <div class="flex justify-between items-start mb-6">
+              <div class="bg-[#1D2951] p-3 rounded-full">
+                <svg
+                  class="w-5 h-5 text-white transform rotate-45"
+                  fill="currentColor"
+                  viewBox="0 0 24 24"
+                >
+                  <path
+                    d="M21 16v-2l-8-5V3.5c0-.83-.67-1.5-1.5-1.5S10 2.67 10 3.5V9l-8 5v2l8-2.5V19l-2 1.5V22l3.5-1 3.5 1v-1.5L13 19v-5.5l8 2.5z"
+                  />
+                </svg>
+              </div>
+              <div class="flex space-x-2">
+                <span
+                  class="bg-[#F0F5FF] text-[#347FFF] text-[11px] font-bold px-3 py-1.5 rounded-lg"
+                  >Best</span
+                >
+                <span
+                  class="bg-[#FEF9E7] text-[#FFA822] text-[11px] font-bold px-3 py-1.5 rounded-lg"
+                  >Cheapest</span
+                >
+              </div>
+            </div>
+            <div class="flex items-center justify-between mb-8 relative">
+              <div class="text-center">
+                <h3
+                  class="text-[24px] font-extrabold text-[#1D2951] leading-none mb-1"
+                >
+                  DAC
+                </h3>
+                <p class="text-[11px] text-[#7E8597] font-bold uppercase">
+                  Dhaka
+                </p>
+              </div>
+              <div
+                class="flex-1 px-3 relative flex items-center justify-center"
+              >
+                <div
+                  class="w-full border-t-2 border-dashed border-[#E5E7EB]"
+                ></div>
+                <div class="absolute bg-white px-2">
+                  <svg
+                    class="w-4 h-4 text-[#1D2951] transform rotate-90"
+                    fill="currentColor"
+                    viewBox="0 0 24 24"
+                  >
+                    <path
+                      d="M21 16v-2l-8-5V3.5c0-.83-.67-1.5-1.5-1.5S10 2.67 10 3.5V9l-8 5v2l8-2.5V19l-2 1.5V22l3.5-1 3.5 1v-1.5L13 19v-5.5l8 2.5z"
+                    />
+                  </svg>
+                </div>
+                <p
+                  class="absolute -bottom-6 text-[11px] font-bold text-[#1D2951]"
+                >
+                  1 Stop
+                </p>
+              </div>
+              <div class="text-center">
+                <h3
+                  class="text-[24px] font-extrabold text-[#1D2951] leading-none mb-1"
+                >
+                  DXB
+                </h3>
+                <p class="text-[11px] text-[#7E8597] font-bold uppercase">
+                  Dubai
+                </p>
+              </div>
+            </div>
+            <div
+              class="border-t border-[#F3F4F6] pt-5 mt-4 flex justify-between items-center"
+            >
+              <div class="flex items-center space-x-3">
+                <img
+                  src="image/icon/Jazeera.png"
+                  alt="Jazeera"
+                  class="w-16 h-16 object-contain"
+                />
+                <div>
+                  <p class="text-[13px] font-semibold text-[#1D2951]">
+                    Jazeera
+                  </p>
+                  <p class="text-[13px] text-[#1D2951] font-semibold">
+                    Airways
+                  </p>
+                </div>
+              </div>
+              <div class="text-right">
+                <p class="text-[22px] font-extrabold text-[#1D2951]">
+                  $345<span class="text-[12px] text-[#7E8597] font-bold ml-1"
+                    >/ person</span
+                  >
+                </p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-----popular Section------>
+    <section class="py-12 bg-[#F9FBFF]">
+      <div class="max-w-6xl mx-auto px-4">
+        <div
+          class="flex justify-between items-end mb-8"
+          style="font-family: &quot;Plus Jakarta Sans&quot;, sans-serif"
+        >
+          <div>
+            <p
+              class="text-[#7E8597] text-[13px] font-bold uppercase tracking-wider mb-1"
+            >
+              Top Rated
+            </p>
+            <h2 class="text-[#1D2951] text-3xl font-extrabold">
+              Popular Hotels
+            </h2>
+          </div>
+          <a
+            href="#"
+            class="text-[#1D2951] text-[14px] font-bold hover:underline"
+            >View All</a
+          >
+        </div>
+
+        <div
+          class="flex md:grid md:grid-cols-2 lg:grid-cols-3 gap-6 overflow-x-auto no-scrollbar pb-6"
+        >
+          <div
+            class="min-w-[320px] md:min-w-full bg-white rounded-[20px] overflow-hidden shadow-sm border border-gray-100 p-2"
+            style="font-family: &quot;Plus Jakarta Sans&quot;, sans-serif"
+          >
+            <div class="relative h-auto w-full overflow-hidden">
+              <img
+                src="image/img/hotel1.png"
+                class="w-full h-full object-cover"
+                alt="Hotel"
+              />
+              <div class="absolute top-4 left-0">
+                <div
+                  class="bg-[#FFD700] text-[#1D2951] text-[11px] font-black px-4 py-1.5 rounded-r-md shadow-md relative"
+                >
+                  Lowest Price
+                  <div
+                    class="absolute -bottom-1 left-0 w-2 h-1 bg-[#B89B00] -z-10"
+                    style="clip-path: polygon(0 0, 100% 0, 100% 100%)"
+                  ></div>
+                </div>
+              </div>
+            </div>
+            <div class="p-4">
+              <div class="flex justify-between items-start mb-1">
+                <h3 class="text-[19px] font-extrabold text-[#1D2951]">
+                  Grand Switzerland
+                </h3>
+                <div class="text-right">
+                  <div class="flex justify-end space-x-0.5 mb-1">
+                    <img src="image/icon/star.png" class="w-3 h-3" /><img
+                      src="image/icon/star.png"
+                      class="w-3 h-3"
+                    /><img src="image/icon/star.png" class="w-3 h-3" /><img
+                      src="image/icon/star.png"
+                      class="w-3 h-3"
+                    />
+                  </div>
+                  <p class="text-[10px] text-[#7E8597] font-bold">
+                    4.8 (3.0K Reviews)
+                  </p>
+                </div>
+              </div>
+              <div class="flex items-center text-[#1D2951] mb-6">
+                <img src="image/icon/map.png" class="w-3 h-4 mr-1" />
+                <span class="text-[13px] font-bold opacity-80"
+                  >Switzerland</span
+                >
+              </div>
+              <div
+                class="flex justify-between items-end border-t border-gray-50 pt-4"
+              >
+                <div class="space-y-2">
+                  <div
+                    class="flex items-center text-[12px] font-medium text-[#7E8597]"
+                  >
+                    <img src="image/icon/bath.png" class="w-4 h-4 mr-2" />
+                    Breakfast included
+                  </div>
+                  <div
+                    class="flex items-center text-[12px] font-medium text-[#7E8597]"
+                  >
+                    <img src="image/icon/wifi.png" class="w-4 h-4 mr-2" /> Free
+                    Wifi
+                    <img src="image/icon/spa.png" class="w-4 h-4 ml-3 mr-2" />
+                    Spa
+                  </div>
+                </div>
+                <div class="text-right">
+                  <p class="text-[28px] font-black text-[#1D2951] leading-none">
+                    $345
+                  </p>
+                  <p class="text-[11px] text-[#7E8597] font-bold mt-1">
+                    for 1 Night, per person
+                  </p>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div
+            class="min-w-[320px] md:min-w-full bg-white rounded-[20px] overflow-hidden shadow-sm border border-gray-100 p-2"
+            style="font-family: &quot;Plus Jakarta Sans&quot;, sans-serif"
+          >
+            <div class="relative h-auto w-full overflow-hidden">
+              <img
+                src="image/img/hotel2.png"
+                class="w-full h-full object-cover"
+                alt="Hotel"
+              />
+              <div class="absolute top-4 left-0">
+                <div
+                  class="bg-[#FFD700] text-[#1D2951] text-[11px] font-black px-4 py-1.5 rounded-r-md shadow-md relative"
+                >
+                  20% Offers
+                  <div
+                    class="absolute -bottom-1 left-0 w-2 h-1 bg-[#B89B00] -z-10"
+                    style="clip-path: polygon(0 0, 100% 0, 100% 100%)"
+                  ></div>
+                </div>
+              </div>
+            </div>
+            <div class="p-4">
+              <div class="flex justify-between items-start mb-1">
+                <h3 class="text-[19px] font-extrabold text-[#1D2951]">
+                  Tiny House Dreich...
+                </h3>
+                <div class="text-right">
+                  <div class="flex justify-end space-x-0.5 mb-1">
+                    <img src="image/icon/star.png" class="w-3 h-3" /><img
+                      src="image/icon/star.png"
+                      class="w-3 h-3"
+                    /><img src="image/icon/star.png" class="w-3 h-3" /><img
+                      src="image/icon/star.png"
+                      class="w-3 h-3"
+                    />
+                  </div>
+                  <p class="text-[10px] text-[#7E8597] font-bold">
+                    4.8 (3.0K Reviews)
+                  </p>
+                </div>
+              </div>
+              <div class="flex items-center text-[#1D2951] mb-6">
+                <img src="image/icon/map.png" class="w-3 h-4 mr-1" />
+                <span class="text-[13px] font-bold opacity-80"
+                  >Germany, Trier</span
+                >
+              </div>
+              <div
+                class="flex justify-between items-end border-t border-gray-50 pt-4"
+              >
+                <div class="space-y-2">
+                  <div
+                    class="flex items-center text-[12px] font-medium text-[#7E8597]"
+                  >
+                    <img src="image/icon/bath.png" class="w-4 h-4 mr-2" />
+                    Breakfast included
+                  </div>
+                  <div
+                    class="flex items-center text-[12px] font-medium text-[#7E8597]"
+                  >
+                    <img src="image/icon/wifi.png" class="w-4 h-4 mr-2" /> Free
+                    Wifi
+                    <img src="image/icon/spa.png" class="w-4 h-4 ml-3 mr-2" />
+                    Spa
+                  </div>
+                </div>
+                <div class="text-right">
+                  <p class="text-[28px] font-black text-[#1D2951] leading-none">
+                    $345
+                  </p>
+                  <p class="text-[11px] text-[#7E8597] font-bold mt-1">
+                    for 1 Night, per person
+                  </p>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div
+            class="min-w-[320px] md:min-w-full bg-white rounded-[20px] overflow-hidden shadow-sm border border-gray-100 p-2"
+            style="font-family: &quot;Plus Jakarta Sans&quot;, sans-serif"
+          >
+            <div class="relative h-auto w-full overflow-hidden">
+              <img
+                src="image/img/hotel3.png"
+                class="w-full h-full object-cover"
+                alt="Hotel"
+              />
+              <div class="absolute top-4 left-0">
+                <div
+                  class="bg-[#FFD700] text-[#1D2951] text-[11px] font-black px-4 py-1.5 rounded-r-md shadow-md relative"
+                >
+                  Best buy for
+                  <div
+                    class="absolute -bottom-1 left-0 w-2 h-1 bg-[#B89B00] -z-10"
+                    style="clip-path: polygon(0 0, 100% 0, 100% 100%)"
+                  ></div>
+                </div>
+              </div>
+            </div>
+            <div class="p-4">
+              <div class="flex justify-between items-start mb-1">
+                <h3 class="text-[19px] font-extrabold text-[#1D2951]">
+                  Grand Switzerland
+                </h3>
+                <div class="text-right">
+                  <div class="flex justify-end space-x-0.5 mb-1">
+                    <img src="image/icon/star.png" class="w-3 h-3" /><img
+                      src="image/icon/star.png"
+                      class="w-3 h-3"
+                    /><img src="image/icon/star.png" class="w-3 h-3" /><img
+                      src="image/icon/star.png"
+                      class="w-3 h-3"
+                    />
+                  </div>
+                  <p class="text-[10px] text-[#7E8597] font-bold">
+                    4.8 (3.0K Reviews)
+                  </p>
+                </div>
+              </div>
+              <div class="flex items-center text-[#1D2951] mb-6">
+                <img src="image/icon/map.png" class="w-3 h-4 mr-1" />
+                <span class="text-[13px] font-bold opacity-80"
+                  >Switzerland</span
+                >
+              </div>
+              <div
+                class="flex justify-between items-end border-t border-gray-50 pt-4"
+              >
+                <div class="space-y-2">
+                  <div
+                    class="flex items-center text-[12px] font-medium text-[#7E8597]"
+                  >
+                    <img src="image/icon/bath.png" class="w-4 h-4 mr-2" />
+                    Breakfast included
+                  </div>
+                  <div
+                    class="flex items-center text-[12px] font-medium text-[#7E8597]"
+                  >
+                    <img src="image/icon/wifi.png" class="w-4 h-4 mr-2" /> Free
+                    Wifi
+                    <img src="image/icon/spa.png" class="w-4 h-4 ml-3 mr-2" />
+                    Spa
+                  </div>
+                </div>
+                <div class="text-right">
+                  <p class="text-[28px] font-black text-[#1D2951] leading-none">
+                    $345
+                  </p>
+                  <p class="text-[11px] text-[#7E8597] font-bold mt-1">
+                    for 1 Night, per person
+                  </p>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!----Featured Activities section------->
+    <section class="py-12 bg-[#F9FBFF]">
+      <div class="max-w-6xl mx-auto px-4">
+        <div
+          class="flex justify-between items-end mb-10"
+          style="font-family: &quot;Plus Jakarta Sans&quot;, sans-serif"
+        >
+          <div>
+            <p
+              class="text-[#7E8597] text-[14px] font-bold uppercase tracking-wider mb-1"
+            >
+              Experiences
+            </p>
+            <h2 class="text-[#1D2951] text-3xl font-extrabold">
+              Featured Activities
+            </h2>
+          </div>
+          <a
+            href="#"
+            class="text-[#1D2951] text-[14px] font-bold hover:underline"
+            >View All</a
+          >
+        </div>
+
+        <div
+          class="flex md:grid md:grid-cols-2 lg:grid-cols-3 gap-8 overflow-x-auto no-scrollbar pb-6"
+        >
+          <div
+            class="min-w-[310px] md:min-w-full group cursor-pointer"
+            style="font-family: &quot;Plus Jakarta Sans&quot;, sans-serif"
+          >
+            <div class="relative h-[240px] rounded-[20px] overflow-hidden mb-4">
+              <img
+                src="image/img/activ1.jpg"
+                class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
+                alt="Activity"
+              />
+              <div class="absolute top-4 left-4">
+                <span
+                  class="bg-[#1D2951]/90 backdrop-blur-sm text-white text-[12px] font-bold px-5 py-2 rounded-full"
+                  >20% off</span
+                >
+              </div>
+            </div>
+            <div class="px-1">
+              <div class="flex items-center space-x-1 mb-2">
+                <div class="flex items-center">
+                  <img src="image/icon/star.png" class="w-3 h-3" /><img
+                    src="image/icon/star.png"
+                    class="w-3 h-3"
+                  />
+                  <img src="image/icon/star.png" class="w-3 h-3" /><img
+                    src="image/icon/star.png"
+                    class="w-3 h-3"
+                  />
+                </div>
+                <span class="text-[11px] text-[#7E8597] font-bold"
+                  >4.8 (3.0K Reviews)</span
+                >
+              </div>
+              <h3 class="text-[20px] font-extrabold text-[#1D2951] mb-1">
+                Coral Reef Snorkeling Tour
+              </h3>
+              <div class="flex items-center text-[#1D2951] mb-4">
+                <img src="image/icon/map.png" class="w-3 h-4 mr-1" /><span
+                  class="text-[13px] font-bold opacity-80"
+                  >Switzerland</span
+                >
+              </div>
+              <div class="flex items-baseline">
+                <span
+                  class="text-[11px] text-[#7E8597] font-bold uppercase mr-1.5"
+                  >From</span
+                >
+                <span class="text-[26px] font-black text-[#1D2951] leading-none"
+                  >$99</span
+                >
+                <span class="text-[12px] text-[#7E8597] font-bold ml-1"
+                  >/person</span
+                >
+              </div>
+            </div>
+          </div>
+
+          <div
+            class="min-w-[310px] md:min-w-full group cursor-pointer"
+            style="font-family: &quot;Plus Jakarta Sans&quot;, sans-serif"
+          >
+            <div class="relative h-[240px] rounded-[20px] overflow-hidden mb-4">
+              <img
+                src="image/img/activ2.jpg"
+                class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
+                alt="Activity"
+              />
+              <div class="absolute top-4 left-4">
+                <span
+                  class="bg-[#1D2951]/90 backdrop-blur-sm text-white text-[12px] font-bold px-5 py-2 rounded-full"
+                  >Save Deals</span
+                >
+              </div>
+            </div>
+            <div class="px-1">
+              <div class="flex items-center space-x-1 mb-2">
+                <div class="flex items-center">
+                  <img src="image/icon/star.png" class="w-3 h-3" /><img
+                    src="image/icon/star.png"
+                    class="w-3 h-3"
+                  /><img src="image/icon/star.png" class="w-3 h-3" /><img
+                    src="image/icon/star.png"
+                    class="w-3 h-3"
+                  />
+                </div>
+                <span class="text-[11px] text-[#7E8597] font-bold"
+                  >4.8 (3.0K Reviews)</span
+                >
+              </div>
+              <h3 class="text-[20px] font-extrabold text-[#1D2951] mb-1">
+                Mountain Hiking Tour
+              </h3>
+              <div class="flex items-center text-[#1D2951] mb-4">
+                <img src="image/icon/map.png" class="w-3 h-4 mr-1" /><span
+                  class="text-[13px] font-bold opacity-80"
+                  >Switzerland</span
+                >
+              </div>
+              <div class="flex items-baseline">
+                <span
+                  class="text-[11px] text-[#7E8597] font-bold uppercase mr-1.5"
+                  >From</span
+                >
+                <span class="text-[26px] font-black text-[#1D2951] leading-none"
+                  >$85</span
+                >
+                <span class="text-[12px] text-[#7E8597] font-bold ml-1"
+                  >/person</span
+                >
+              </div>
+            </div>
+          </div>
+
+          <div
+            class="min-w-[310px] md:min-w-full group cursor-pointer"
+            style="font-family: &quot;Plus Jakarta Sans&quot;, sans-serif"
+          >
+            <div class="relative h-[240px] rounded-[20px] overflow-hidden mb-4">
+              <img
+                src="image/img/activ3.jpg"
+                class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
+                alt="Activity"
+              />
+              <div class="absolute top-4 left-4">
+                <span
+                  class="bg-[#1D2951]/90 backdrop-blur-sm text-white text-[12px] font-bold px-5 py-2 rounded-full"
+                  >Best Saves</span
+                >
+              </div>
+            </div>
+            <div class="px-1">
+              <div class="flex items-center space-x-1 mb-2">
+                <div class="flex items-center">
+                  <img src="star-yellow.png" class="w-3 h-3" /><img
+                    src="star-yellow.png"
+                    class="w-3 h-3"
+                  /><img src="star-yellow.png" class="w-3 h-3" /><img
+                    src="star-yellow.png"
+                    class="w-3 h-3"
+                  />
+                </div>
+                <span class="text-[11px] text-[#7E8597] font-bold"
+                  >4.8 (3.0K Reviews)</span
+                >
+              </div>
+              <h3 class="text-[20px] font-extrabold text-[#1D2951] mb-1">
+                City Walking Tour
+              </h3>
+              <div class="flex items-center text-[#1D2951] mb-4">
+                <img src="location-icon.png" class="w-3 h-4 mr-1" /><span
+                  class="text-[13px] font-bold opacity-80"
+                  >Switzerland</span
+                >
+              </div>
+              <div class="flex items-baseline">
+                <span
+                  class="text-[11px] text-[#7E8597] font-bold uppercase mr-1.5"
+                  >From</span
+                >
+                <span class="text-[26px] font-black text-[#1D2951] leading-none"
+                  >$120</span
+                >
+                <span class="text-[12px] text-[#7E8597] font-bold ml-1"
+                  >/person</span
+                >
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-----promotion Section-------->
+    <section class="py-12 bg-[#F9FBFF]">
+      <div class="max-w-6xl mx-auto px-4">
+        <div
+          class="mb-10"
+          style="font-family: &quot;Plus Jakarta Sans&quot;, sans-serif"
+        >
+          <p class="text-[#7E8597] text-[14px] font-bold mb-1">
+            Special Offers
+          </p>
+          <h2 class="text-[#1D2951] text-3xl font-extrabold">
+            Promotional Offers
+          </h2>
+        </div>
+
+        <div
+          class="flex md:grid md:grid-cols-3 gap-6 overflow-x-auto no-scrollbar pb-6"
+        >
+          <div
+            class="min-w-[320px] md:min-w-full relative h-[220px] rounded-[24px] overflow-hidden group"
+          >
+            <img
+              src="image/img/promotion1.jpg"
+              class="w-full h-full object-cover"
+              alt="Promotion"
+            />
+            <div class="absolute inset-0 p-6 flex flex-col justify-between">
+              <h3
+                class="text-white text-[26px] font-extrabold leading-tight w-2/3"
+              >
+                Your next adventure begins
+              </h3>
+              <div
+                class="bg-white text-[#1D2951] text-[12px] font-bold px-4 py-2 rounded-xl w-fit shadow-sm"
+              >
+                -30% Off Hotel Bookings
+              </div>
+            </div>
+          </div>
+
+          <div
+            class="min-w-[320px] md:min-w-full relative h-[220px] rounded-[24px] overflow-hidden group"
+          >
+            <img
+              src="image/img/promotion2.png"
+              class="w-full h-full object-cover"
+              alt="Promotion"
+            />
+            <div class="absolute inset-0 p-8 flex flex-col justify-between">
+              <div
+                class="bg-[#FF3B30] text-white text-[11px] font-bold px-3 py-1.5 rounded-lg w-fit -top-8 left-6"
+              >
+                Limited-Time Offer
+              </div>
+              <div class="text-white">
+                <h3 class="text-[26px] font-black leading-tight mb-1">
+                  Up to 50% <br />Savings <br />on Flights
+                </h3>
+                <p class="text-[12px] font-bold opacity-90">
+                  18 - 20 March 2026
+                </p>
+              </div>
+            </div>
+          </div>
+
+          <div
+            class="min-w-[320px] md:min-w-full relative h-[220px] rounded-[20px] overflow-hidden group"
+          >
+            <img
+              src="image/img/promotion3.png"
+              class="w-full h-full object-cover"
+              alt="Promotion"
+            />
+            <div class="absolute inset-0 p-8 flex flex-col justify-between">
+              <h3
+                class="text-white text-[26px] font-extrabold leading-tight w-2/3"
+              >
+                Your next adventure begins
+              </h3>
+              <div
+                class="bg-white text-[#1D2951] text-[12px] font-bold px-4 py-2 rounded-xl w-fit shadow-sm"
+              >
+                -30% Off Hotel Bookings
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-----Footer Section------>
+    <footer
+      class="bg-[#1E2358] text-white pt-16 pb-8"
+      style="font-family: &quot;Plus Jakarta Sans&quot;, sans-serif"
+    >
+      <div class="max-w-6xl mx-auto px-6">
+        <div class="grid grid-cols-2 lg:grid-cols-5 gap-12 mb-16">
+          <div class="col-span-2 lg:col-span-2">
+            <div class="flex items-center space-x-2 mb-4">
+              <img
+                src="image/icon/Logo-1.png"
+                class="w-30 h-14 object-contain"
+                alt="skyvela"
+              />
+            </div>
+            <p
+              class="text-[#EDEEF1] text-[12px] font-semibold leading-relaxed mb-8 max-w-[280px]"
+            >
+              Your smart travel companion for flights, hotels, activities and
+              more — across the globe.
+            </p>
+
+            <div class="mb-6">
+              <p
+                class="text-[12px] font-bold uppercase tracking-wider text-[#D8DBDF] mb-3"
+              >
+                Language
+              </p>
+              <div class="flex flex-wrap lg:flex-nowrap gap-2">
+                <button
+                  class="bg-[#253183] px-4 py-2 rounded-lg text-[13px] font-bold transition-all whitespace-nowrap"
+                >
+                  English
+                </button>
+                <button
+                  class="bg-[#272D70]/50 px-4 py-2 rounded-lg text-[13px] font-bold text-[#EDEEF1] hover:bg-[#253183] transition-all whitespace-nowrap"
+                >
+                  বাংলা
+                </button>
+                <button
+                  class="bg-[#272D70]/50 px-4 py-2 rounded-lg text-[13px] font-bold text-[#EDEEF1] hover:bg-[#253183] transition-all whitespace-nowrap"
+                >
+                  Français
+                </button>
+                <button
+                  class="bg-[#272D70]/50 px-4 py-2 rounded-lg text-[13px] font-bold text-[#EDEEF1] hover:bg-[#253183]transition-all whitespace-nowrap"
+                >
+                  عربي
+                </button>
+              </div>
+            </div>
+
+            <div>
+              <p
+                class="text-[12px] font-bold uppercase tracking-wider text-[#EDEEF1] mb-3"
+              >
+                Currency
+              </p>
+              <div class="flex flex-wrap gap-2">
+                <button
+                  class="bg-[#253183] px-4 py-2 rounded-lg text-[13px] font-bold border border-transparent transition-all"
+                >
+                  USD
+                </button>
+                <button
+                  class="bg-[#272D70]/50 px-4 py-2 rounded-lg text-[12px] font-bold text-[#EDEEF1] hover:bg-[#253183]"
+                >
+                  EUR
+                </button>
+                <button
+                  class="bg-[#272D70]/50 px-4 py-2 rounded-lg text-[12px] font-bold text-[#EDEEF1] hover:bg-[#253183]"
+                >
+                  GBP
+                </button>
+                <button
+                  class="bg-[#272D70]/50 px-4 py-2 rounded-lg text-[12px] font-bold text-[#EDEEF1] hover:bg-[#253183]"
+                >
+                  BDT
+                </button>
+                <button
+                  class="bg-[#272D70]/50 px-4 py-2 rounded-lg text-[12px] font-bold text-[#EDEEF1] hover:bg-[#253183]"
+                >
+                  AED
+                </button>
+              </div>
+            </div>
+          </div>
+
+          <div class="lg:pl-2">
+            <h4 class="text-[15px] font-black uppercase tracking-widest mb-6">
+              Explore
+            </h4>
+            <ul class="space-y-5 text-[#FFFFFF] text-[13px] font-medium">
+              <li>
+                <a href="#" class="hover:text-white transition-colors"
+                  >Flights</a
+                >
+              </li>
+              <li>
+                <a href="#" class="hover:text-white transition-colors"
+                  >Hotels</a
+                >
+              </li>
+              <li>
+                <a href="#" class="hover:text-white transition-colors"
+                  >Activities & Tours</a
+                >
+              </li>
+              <li>
+                <a href="#" class="hover:text-white transition-colors"
+                  >Flight + Hotel</a
+                >
+              </li>
+              <li>
+                <a href="#" class="hover:text-white transition-colors"
+                  >Airport Transfers</a
+                >
+              </li>
+            </ul>
+          </div>
+
+          <div>
+            <h4 class="text-[15px] font-black uppercase tracking-widest mb-6">
+              Company
+            </h4>
+            <ul class="space-y-5 text-[#FFFFFF] text-[13px] font-medium">
+              <li>
+                <a href="#" class="hover:text-white transition-colors"
+                  >About Us</a
+                >
+              </li>
+              <li>
+                <a href="#" class="hover:text-white transition-colors">Blog</a>
+              </li>
+              <li>
+                <a href="#" class="hover:text-white transition-colors"
+                  >Gallery</a
+                >
+              </li>
+              <li>
+                <a href="#" class="hover:text-white transition-colors"
+                  >Contact Us</a
+                >
+              </li>
+              <li>
+                <a href="#" class="hover:text-white transition-colors"
+                  >Help Center</a
+                >
+              </li>
+            </ul>
+          </div>
+
+          <div>
+            <h4 class="text-[15px] font-black uppercase tracking-widest mb-6">
+              Legal
+            </h4>
+            <ul class="space-y-5 text-[#FFFFFF] text-[13px] font-medium">
+              <li>
+                <a href="#" class="hover:text-white transition-colors"
+                  >Terms & Conditions</a
+                >
+              </li>
+              <li>
+                <a href="#" class="hover:text-white transition-colors"
+                  >Privacy Policy</a
+                >
+              </li>
+            </ul>
+          </div>
+        </div>
+
+        <div
+          class="pt-8 border-t border-[#272D70] flex flex-col md:flex-row justify-between items-center space-y-4 md:space-y-0"
+        >
+          <p class="text-[#FFFFFF] text-[13px] font-semibold">
+            Copyright © 2026 Skyvela, All Rights Reserved.
+          </p>
+
+          <div class="flex space-x-6 text-[#FFFFFF] text-[12px] font-bold">
+            <a href="#" class="hover:text-{#272D70} transition-colors"
+              >Facebook</a
+            >
+            <span class="opacity-20">|</span>
+            <a href="#" class="hover:text-[#272D70] transition-colors"
+              >Linkedin</a
+            >
+            <span class="opacity-20">|</span>
+            <a href="#" class="hover:text-[#272D70] transition-colors"
+              >Twitter</a
+            >
+            <span class="opacity-20">|</span>
+            <a href="#" class="hover:text-[#272D70] transition-colors"
+              >Instagram</a
+            >
+          </div>
+        </div>
+      </div>
+    </footer>
+
+    <script>
+      function toggleMegaMenu() {
+        const menu = document.getElementById("megaMenu");
+        menu.classList.toggle("hidden");
+      }
+    </script>
+  </body>
+</html>
